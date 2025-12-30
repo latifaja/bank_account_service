@@ -2,8 +2,11 @@ package org.example.bank_account_service.web;
 
 
 import lombok.AllArgsConstructor;
+import org.example.bank_account_service.dtos.BankAccountRequestDTO;
+import org.example.bank_account_service.dtos.BankAccountResponseDTO;
 import org.example.bank_account_service.entities.BankAccount;
 import org.example.bank_account_service.repositories.BankAccountRepository;
+import org.example.bank_account_service.services.AccountService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,9 +14,10 @@ import java.util.UUID;
 
 @RestController
 @AllArgsConstructor
+@RequestMapping("/api")
 public class AccountRestController {
     private BankAccountRepository bankAccountRepository;
-
+private AccountService accountService;
     @GetMapping("/bankAccounts")
     public List<BankAccount> getAccounts() {
         return bankAccountRepository.findAll();
@@ -25,8 +29,8 @@ public class AccountRestController {
     }
 
     @PostMapping("/bankAccounts")
-    public BankAccount save(@RequestBody BankAccount bankAccount) {
-        return bankAccountRepository.save(bankAccount);
+    public BankAccountResponseDTO createAccount(@RequestBody BankAccountRequestDTO bankAccount) {
+        return accountService.addAccount(bankAccount);
     }
 
     @PutMapping("/bankAccounts/{id}")
